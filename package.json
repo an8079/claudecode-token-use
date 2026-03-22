@@ -1,0 +1,7 @@
+{
+  "name": "token-usage-tracker",
+  "version": "1.0.0",
+  "description": "Track Claude Code token usage and model information",
+  "skills": "./skills/",
+  "type": "module"
+}

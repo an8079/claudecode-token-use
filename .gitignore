@@ -1,0 +1,21 @@
+# Claude Code
+.claude/
+.omc/
+.claude-plugin/
+
+# Dependencies
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo

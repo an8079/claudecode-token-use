@@ -1,0 +1,37 @@
+{
+  "hooks": [
+    {
+      "matcher": {
+        "event": "SessionStart"
+      },
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node \"$PLUGIN_ROOT/hooks/session-start.mjs\""
+        }
+      ]
+    },
+    {
+      "matcher": {
+        "event": "UserPromptSubmit"
+      },
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node \"$PLUGIN_ROOT/hooks/track-usage.mjs\" \"$ARGUMENTS\""
+        }
+      ]
+    },
+    {
+      "matcher": {
+        "event": "SessionEnd"
+      },
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node \"$PLUGIN_ROOT/hooks/session-end.mjs\""
+        }
+      ]
+    }
+  ]
+}
