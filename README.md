@@ -1,33 +1,33 @@
 ---
 name: token-use
-description: View token usage history and current session stats
+description: 查看 Token 使用历史和当前会话统计
 argument-hint: ""
 level: 2
 ---
 
-# Token Usage Tracker
+# Token 使用量追踪器
 
-## Current Session
+## 当前会话
 
-Your current session information is stored in:
+当前会话信息存储在：
 - `~/.claude/.token_tracker_session.json`
 
-## Historical Data
+## 历史数据
 
-Token usage history is stored in:
+Token 使用历史存储在：
 - `~/.claude/token_usage.json`
 
-## How It Works
+## 工作原理
 
-The plugin tracks token usage through Claude Code hooks:
+插件通过 Claude Code 钩子追踪 Token 使用量：
 
-1. **SessionStart** - Records session start time, platform, and model
-2. **UserPromptSubmit** - Tracks token usage for each message
-3. **SessionEnd** - Saves accumulated usage to the JSON log file
+1. **SessionStart** - 记录会话开始时间、平台和模型
+2. **UserPromptSubmit** - 追踪每条消息的 Token 使用量
+3. **SessionEnd** - 将累计使用量保存到 JSON 日志文件
 
-## Data Format
+## 数据格式
 
-Each session in the JSON file contains:
+JSON 文件中的每条会话包含：
 ```json
 {
   "schemaVersion": "1.1",
@@ -47,63 +47,63 @@ Each session in the JSON file contains:
 }
 ```
 
-### Schema Versions
+### 数据版本
 
-| Version | Fields |
-|---------|--------|
+| 版本 | 字段 |
+|------|------|
 | 1.0 | startTime, model, messages |
-| 1.1 | schemaVersion, platform, errors (current) |
+| 1.1 | schemaVersion, platform, errors（当前版本） |
 
-Data files are automatically migrated on read.
+数据文件在读取时自动迁移。
 
-## Supported Platforms
+## 支持的平台
 
 - Claude Code
 - Codex (Cline)
 - Gemini CLI
 - OpenCode
 
-### Platform Detection
+### 平台检测
 
-The plugin detects platforms using:
-1. Environment variables (CLAUDE_CODE, CODEX, GEMINI_CLI, OPENCODE)
-2. Config file paths (~/.claude, ~/.gemini, ~/.config/opencode)
-3. Settings file content
+插件通过以下方式检测平台：
+1. 环境变量（CLAUDE_CODE, CODEX, GEMINI_CLI, OPENCODE）
+2. 配置文件路径（~/.claude, ~/.gemini, ~/.config/opencode）
+3. 设置文件内容
 
-## Troubleshooting
+## 故障排除
 
-### No Usage Data Showing
+### 没有显示使用数据
 
-1. Verify plugin is installed correctly
-2. Check if data files exist:
+1. 确认插件安装正确
+2. 检查数据文件是否存在：
    - `~/.claude/.token_tracker_session.json`
    - `~/.claude/token_usage.json`
-3. Check for errors in the session's `errors` field
+3. 检查会话中 `errors` 字段的错误信息
 
-### Platform Detection Issues
+### 平台检测问题
 
-- Ensure appropriate environment variables are set
-- Or ensure config files exist in expected locations:
+- 确保设置了相应的环境变量
+- 或确保配置文件存在于预期位置：
   - Claude Code: `~/.claude/settings.json`
   - Gemini CLI: `~/.gemini/settings.json`
   - OpenCode: `~/.config/opencode/config.json`
 
-### File Permission Errors
+### 文件权限错误
 
-- Ensure plugin directory has write permissions
-- Check if data files are locked by another process
-- Backup files may indicate write conflicts
+- 确保插件目录有写权限
+- 检查数据文件是否被其他进程锁定
+- 备份文件可能表示写入冲突
 
-### Message Limit
+### 消息数量限制
 
-- Maximum 1000 messages per session (FIFO eviction)
-- Older messages are automatically removed when limit is reached
+- 每个会话最多 1000 条消息（FIFO 淘汰）
+- 超过限制时自动移除旧消息
 
-### Viewing Logs
+### 查看日志
 
-Debug mode can be enabled with:
+启用调试模式：
 ```bash
 DEBUG=true /token_use
 ```
 
-Errors are logged to stderr and can be viewed in console output.
+错误会记录到 stderr，可在控制台输出中查看。
